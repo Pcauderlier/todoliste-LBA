@@ -21,6 +21,8 @@ let todoList = [
     }
 ];
 
+let idcount = todoList.length
+
 
 function getElemContent(id, parent = "create"){
     return document.querySelector(`#${parent} #${id}`).value
@@ -168,7 +170,7 @@ document.querySelector("form#create").addEventListener('submit', function(e){
         alert("Le titre ne peut pas etre vide !")
         return;
     }
-    let id = todoList.length+1
+    let id = ++idcount
     addElemToList(id,title,description,date)
 
 })
